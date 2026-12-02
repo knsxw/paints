@@ -28,7 +28,7 @@ try {
   bag = [];
 }
 document.querySelector("#app").innerHTML = `
-<header class="nav"><button class="logo" data-action="gallery">Zestwell</button><nav aria-label="Main"><button data-action="gallery">Index</button><button data-action="list">Shop</button><button data-info="Info">Info</button><button data-info="Auctions">Auctions</button><button data-info="Help">Help</button></nav><div class="nav-right"><button class="search" data-action="search">${icon("search")}<span>Search…</span><kbd>⌘K</kbd></button><span class="currency">USD⌄</span><button class="icon desktop" aria-label="Account" data-info="Account">${icon("user")}</button><button class="icon desktop" aria-label="Saved prints" data-action="saved">${icon("heart")}</button><button class="icon" aria-label="Open bag" data-action="bag">${icon("bag")}<span id="badge" hidden></span></button></div></header>
+<header class="nav"><button class="logo" data-action="gallery">Klaus' Gallery</button><nav aria-label="Main"><button data-action="gallery">Index</button><button data-action="list">Shop</button><button data-info="Info">Info</button><button data-info="Auctions">Auctions</button><button data-info="Help">Help</button></nav><div class="nav-right"><button class="search" data-action="search">${icon("search")}<span>Search…</span><kbd>⌘K</kbd></button><span class="currency">USD⌄</span><button class="icon desktop" aria-label="Account" data-info="Account">${icon("user")}</button><button class="icon desktop" aria-label="Saved prints" data-action="saved">${icon("heart")}</button><button class="icon" aria-label="Open bag" data-action="bag">${icon("bag")}<span id="badge" hidden></span></button></div></header>
 <main id="gallery" aria-label="Interactive art gallery"><div id="veil"></div></main>
 <div class="gui"><div class="arrows"><button aria-label="Previous print" data-step="-1">←</button><button aria-label="Next print" data-step="1">→</button></div><div class="hint"><span class="mask"><span>Scroll or drag to walk round</span></span><span class="mask"><span>Click a painting to look closer</span></span></div><div class="toggle"><button class="on" data-action="gallery">Gallery</button><button data-action="list">List</button></div><div class="caption"><div class="kicker mask"><span>You are walking past</span></div><div class="mask"><h1>CITRUS <br>SEASON</h1></div><button class="enter mask" data-action="list"><span>Enter the collection →</span></button></div></div>
 <div id="pill">Open the print</div><section id="page" hidden aria-label="Print details"></section><section id="list" hidden aria-label="All prints"></section>
@@ -129,26 +129,26 @@ function openPrint(id, source) {
       .join(
         "",
       )}<div class="buy"><div class="qty"><button data-qty="-1" aria-label="Decrease quantity">−</button><span id="qty">1</span><button data-qty="1" aria-label="Increase quantity">+</button></div><button class="primary" data-action="add">Add to bag</button></div><div class="accordions">${[
-      [
-        "Paper & Sizes",
-        "Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Recycled Paper is 100% post-consumer fibre.",
-      ],
-      [
-        "Delivery Info",
-        "Prints are made to order and ship rolled in a tube within 3–5 working days. Framed pieces ship flat within 7–10 working days.",
-      ],
-      [
-        "Returns Policy",
-        "Unframed prints can be returned within 30 days in their original tube. Signed editions are final sale.",
-      ],
-    ]
-      .map(
-        ([title, text]) =>
-          `<details><summary>${title}<span>+</span></summary><div><p>${text}</p></div></details>`,
-      )
-      .join(
-        "",
-      )}</div></div></div><div class="collection"><h2>Get the collection</h2><div class="cards">${Array.from({ length: 4 }, (_, j) => card((id + j) % 9)).join("")}</div></div>`;
+        [
+          "Paper & Sizes",
+          "Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Recycled Paper is 100% post-consumer fibre.",
+        ],
+        [
+          "Delivery Info",
+          "Prints are made to order and ship rolled in a tube within 3–5 working days. Framed pieces ship flat within 7–10 working days.",
+        ],
+        [
+          "Returns Policy",
+          "Unframed prints can be returned within 30 days in their original tube. Signed editions are final sale.",
+        ],
+      ]
+        .map(
+          ([title, text]) =>
+            `<details><summary>${title}<span>+</span></summary><div><p>${text}</p></div></details>`,
+        )
+        .join(
+          "",
+        )}</div></div></div><div class="collection"><h2>Get the collection</h2><div class="cards">${Array.from({ length: 4 }, (_, j) => card((id + j) % 9)).join("")}</div></div>`;
   $("#page").scrollTop = 0;
   crops();
   const image = $(".hero-art");
@@ -204,11 +204,11 @@ function renderBag() {
   );
   $("#bag-items").innerHTML = bag.length
     ? bag
-        .map(
-          (l) =>
-            `<article class="bag-item">${art(l.id)}<div><strong>${prints[l.id].title}</strong><em>${prints[l.id].artist}</em><small>${l.options.Size}</small><small>${l.options.Paper} · ${l.options.Frame}</small><div class="bag-controls"><button data-line="${l.key}" data-delta="-1" aria-label="Decrease ${prints[l.id].title} quantity">−</button><span>${l.qty}</span><button data-line="${l.key}" data-delta="1" aria-label="Increase ${prints[l.id].title} quantity">+</button><button data-remove="${l.key}" aria-label="Remove ${prints[l.id].title}">Remove</button></div></div></article>`,
-        )
-        .join("")
+      .map(
+        (l) =>
+          `<article class="bag-item">${art(l.id)}<div><strong>${prints[l.id].title}</strong><em>${prints[l.id].artist}</em><small>${l.options.Size}</small><small>${l.options.Paper} · ${l.options.Frame}</small><div class="bag-controls"><button data-line="${l.key}" data-delta="-1" aria-label="Decrease ${prints[l.id].title} quantity">−</button><span>${l.qty}</span><button data-line="${l.key}" data-delta="1" aria-label="Increase ${prints[l.id].title} quantity">+</button><button data-remove="${l.key}" aria-label="Remove ${prints[l.id].title}">Remove</button></div></div></article>`,
+      )
+      .join("")
     : '<p class="empty">Your bag is empty</p>';
   crops();
 }
@@ -278,7 +278,7 @@ document.addEventListener("click", (e) => {
   }
   if (b.dataset.info) {
     const info = {
-      Info: "Zestwell is a fictional art-print shop. Citrus Season brings together nine sunlit still lifes in a gallery you can explore.",
+      Info: "Klaus' Gallery is a fictional art-print shop. Citrus Season brings together nine sunlit still lifes in a gallery you can explore.",
       Auctions:
         "There are no live auctions. Explore Citrus Season in the shop.",
       Help: "Scroll or drag to walk. Click a print to look closer, then click it again for details. Use Escape to step back.",

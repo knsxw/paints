@@ -1,4 +1,4 @@
-# Zestwell — Citrus Season
+# Klaus's Gallery — Citrus Season
 
 A Vite + vanilla JavaScript + Three.js recreation of the supplied Citrus Season brief.
 
